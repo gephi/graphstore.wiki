@@ -14,7 +14,7 @@ GraphStore releases are hosted on Sonatype so the artifacts are available on Mav
 10. git push origin master
 11. git push --tags
 
-Verify the release appears on sonatype's [https://oss.sonatype.org/content/repositories/releases/org/gephi/graphstore/](repository).
+Verify the release appears on sonatype's [repository](https://oss.sonatype.org/content/repositories/releases/org/gephi/graphstore/).
 
 ### References
 * http://central.sonatype.org/pages/ossrh-guide.html
