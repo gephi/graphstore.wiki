@@ -12,7 +12,7 @@ GraphStore releases are hosted on Sonatype so the artifacts are available on Mav
 7. Increment version and add "-SNAPSHOT" in project's pom
 8. Add and commit the change
 
-Verify the release appears on sonatype's [repository](https://oss.sonatype.org/content/repositories/releases/org/gephi/graphstore/).
+Verify the release appears on sonatype's [repository](https://oss.sonatype.org/content/repositories/releases/org/gephi/graphstore/) (it can take a few minutes until it appears).
 
 ### References
 * http://central.sonatype.org/pages/ossrh-guide.html
