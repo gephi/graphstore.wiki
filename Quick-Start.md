@@ -103,8 +103,8 @@ int type1 = gm.addEdgeType("friend");
 int type2 = gm.addEdgeType("coworker");
 
 // Source, Target, Type, Directed
-Edge e1 = gf.newEdge(n1, n2, false, type1);
-Edge e2 = gf.newEdge(n1, n2, false, type2);
+Edge e1 = gf.newEdge(n1, n2, type1, false);
+Edge e2 = gf.newEdge(n1, n2, type2, false);
 ```
 
 ### Get graph and add elements
