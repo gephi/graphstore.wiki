@@ -41,7 +41,7 @@ An index holds the list of element that have a specific attribute value. For ins
 
 ### Edge Label
 
-An edge label characterize the type of relationship between the two nodes.
+An edge label characterise the type of relationship between the two nodes. This is optional and when not provided a 'default' label is assigned. We say 'parallel edges' when multiple edges exist between two nodes with different labels.
 
 ### View
 
@@ -61,6 +61,7 @@ Different features can be customized with the following settings:
 * **Node ID type (Class):** The type of the node ID column. Default is `String.class`
 * **Edge ID type (Class):** The type of the edge ID column. Default is `String.class`
 * **Time representation (Enum):** Either `INTERVAL` or `TIMESTAMP`. Default is `TIMESTAMP`.
+* **Edge Label type (Class):** The type of the edge Label objects. Default is `String.class`
 
 ## API
 
@@ -89,7 +90,21 @@ Edge e = gf.newEdge(n1, n2);
 Edges can also be created undirected and/or with a type and a weight:
 
 ```java
-Edge e = gf.newEdge(n1, n2, 0, 1.0, false)
+// Source, Target, Directed
+Edge e = gf.newEdge(n1, n2, false)
+```
+
+### Create parallel edges
+
+Multiple edges between two nodes can be created with different labels:
+
+```java
+int type1 = gm.addEdgeType("friend");
+int type2 = gm.addEdgeType("coworker");
+
+// Source, Target, Type, Directed
+Edge e1 = gf.newEdge(n1, n2, false, type1);
+Edge e2 = gf.newEdge(n1, n2, false, type2);
 ```
 
 ### Get graph and add elements
