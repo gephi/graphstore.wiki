@@ -1,4 +1,3 @@
-
 ## Graph
 
 The library supports the most common graph paradigm and include the following features:
@@ -9,7 +8,7 @@ The library supports the most common graph paradigm and include the following fe
 * Properties: Each element in the graph can have properties associated to it. 
 * Time-based: Use timestamp or intervals to represent element and values over time.
 
-This representation is compatible with the [Property Graph Model](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model) introduced by the Blueprints API.
+This representation is compatible with the [Property Graph Model](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model).
 
 ## Fundamentals
 
@@ -60,8 +59,12 @@ Intervals are the continuous counterpart of timestamps. Each interval has a 'sta
 Different features can be customized with the following settings:
 * **Node ID type (Class):** The type of the node ID column. Default is `String.class`
 * **Edge ID type (Class):** The type of the edge ID column. Default is `String.class`
-* **Time representation (Enum):** Either `INTERVAL` or `TIMESTAMP`. Default is `TIMESTAMP`.
 * **Edge Label type (Class):** The type of the edge Label objects. Default is `String.class`
+* **Edge Weight type (Class):** The type of the edge weight. Default is `Double.class`
+* **Spatial Index (Boolean):** Whether to keep a spatial index based on the nodes' positions. Default is `False`.
+
+For dynamic graphs (i.e. graphs over time):
+* **Time representation (Enum):** Either `INTERVAL` or `TIMESTAMP`. Default is `TIMESTAMP`.
 
 ## API
 
@@ -150,19 +153,37 @@ Node node = ...
 node.setAttribute(col, 30);
 ```
 
-### Custom configuration
+## Custom configuration
 
 A custom configuration can be passed to the `newInstance()` method:
 
 ```java
-Configuration config = new Configuration();
+Configuration config = Configuration.builder().build();
 GraphModel gm = GraphModel.Factory.newInstance(config);
 ```
 
-The configuration can't be modified once the graph model has been created. However, if the graph is still empty it's possible to use the `setConfiguration()` method:
+The configuration can't be modified once the graph model has been created.
+
+### Multithreading
+
+By default, GraphStore automatically locks the graph structure using a `ReentrantReadWriteLock` behind the scene. This is done automatically when calling read or write functions, including iterators. If you would like to manage multithreading yourself, you can disable auto locking:
 
 ```java
-GraphModel gm = GraphModel.Factory.newInstance();
-Configuration config = new Configuration();
-gm.setConfiguration(config);
+Configuration config = Configuration.builder()
+   .enableAutoLocking(false).build();
+GraphModel gm = GraphModel.Factory.newInstance(config);
+```
+
+### Low memory footprint
+
+Depending on the use-case, not all GraphStore features might be necessary. To reduce memory usage, one can create a custom configuration that disable all features that take extra memory per element.
+
+```java
+Configuration config = Configuration.builder()
+   .enableIndexNodes(false)
+   .enableIndexEdges(false)
+   .enableIndexTime(false)
+   .enableNodeProperties(false)
+   .enableEdgeProperties(false).build();
+GraphModel gm = GraphModel.Factory.newInstance(config);
 ```
