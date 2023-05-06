@@ -36,7 +36,7 @@ A table is the container for columns. Each graph has two tables: a node table an
 
 ### Index
 
-An index holds the list of element that have a specific attribute value. For instance, if nodes have a 'gender' column the index can be queried to retrieve the list of 'male' nodes.
+An index holds the list of elements that have a specific attribute value. For instance, if nodes have a 'gender' column the index can be queried to retrieve the list of 'male' nodes.
 
 ### Edge Label
 
