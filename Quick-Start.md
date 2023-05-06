@@ -16,7 +16,13 @@ This section explains the fundamental concepts to get started using the library.
 
 ### Graph
 
-The graph is the representation of the graph structure and is essentially a list of nodes and a list of edges. 
+The graph is the representation of the graph structure and is essentially a list of nodes and a list of edges.
+
+### Edge
+
+Edges can be directed or undirected. A graph that contains a mixture of directed and undirected edges is called a 'mixed' graph.
+
+Two directed edges of opposite direction between two nodes are called 'mutual' edges.
 
 ### Element
 
@@ -114,6 +120,7 @@ Edge e2 = gf.newEdge(n1, n2, type2, false);
 
 ```java
 GraphModel gm = GraphModel.Factory.newInstance();
+GraphFactory gf = gm.factory();
 
 Node n1 = gf.newNode();
 Node n2 = gf.newNode();
@@ -151,6 +158,18 @@ Column col = gm.getNodeTable().addColumn("Age", Integer.class);
 
 Node node = ...
 node.setAttribute(col, 30);
+```
+
+### Get sizes and degrees
+
+```java
+Graph graph = ...
+Node node = ...
+
+int nodeCount = graph.getNodeCount();
+int edgeCount = graph.getEdgeCount();
+
+graph.getDegree(node);
 ```
 
 ## Custom configuration
