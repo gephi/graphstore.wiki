@@ -206,3 +206,21 @@ Configuration config = Configuration.builder()
    .enableEdgeProperties(false).build();
 GraphModel gm = GraphModel.Factory.newInstance(config);
 ```
+
+## Miscellaneous
+
+### Using elements' store ids
+
+GraphStore stores its nodes and edges in arrays. Directly using indices might be handy for some algorithms.
+
+The underlying array index can be accessed via the `Element.getStoreId()` method. In addition, the `Graph` has a `getNodeByStoreId()` and `getEdgeByStoreId` method. Finally, `GraphModel` has a `getMaxNodeStoreId()` and `getMaxEdgeStoreId()` method.
+
+```java
+Graph graph = ...
+Node node = ...
+int index = node.getStoreId();
+node = graph.getNodeByStoreId(index);
+```
+
+Note that not all consecutive indices may be assigned. When elements are deleted, the store ids will be re-used.
+
